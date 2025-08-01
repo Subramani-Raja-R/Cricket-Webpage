@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2011_Feedback</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="feed.css" />
+  </head>
+  <body>
+    <header id="start">
+      <img class="nav_logo" src="hero/logo.png" alt="2011" />
+      <nav class="nav_links">
+        <a href="index.html">Home</a>
+        <a href="champ.html">Champions</a>
+        <a href="memories.html">Memories</a>
+      </nav>
+      <a href="#"><button>FeedBack</button></a>
+    </header>
+    <main>
+      <h1>Give Us Feedback</h1>
+      <div class="feedcon">
+        <div class="feedleft">
+          <h3>Send your response</h3>
+          <form action="#" class="feedform" id="form" onsubmit="return(false)" >
+            <label for="fname">First Name</label>
+            <input class="form-control" type="text" id="fname" name="firstname" />
+            <span id="fname_err" class="error"></span>
+
+            <label for="lname">Last Name</label>
+            <input class="form-control" type="text" id="lname" name="lastname" />
+            <span id="lname_err" class="error"></span>
+
+            <label for="mob">Mobile No</label>
+            <input class="form-control" type="number" id="mob" />
+            <span id="mob_err" class="error"></span>
+
+            <label for="emailid">Email Id</label>
+            <input class="form-control" type="email" id="emailid" />
+            <span id="emailid_err" class="error"></span>
+
+            <div>
+              <label for="gender">Gender</label>
+              <input class="form-check-input" type="radio" name="gender" id="male" />
+              <label for="male">Male</label>
+              <input class="form-check-input" type="radio" name="gender" id="female" />
+              <label for="female">Female</label>
+              <span id="gender_err" class="error"></span>
+            </div>
+
+            <label for="sugg">Suggestions</label>
+            <textarea class="form-control" rows="10" name="sugg" id="sugg"></textarea>
+            <span id="sugg_err" class="error"></span>
+
+            <div class="feedbtn">
+              <div id="submit">
+                <button type="submit">Submit</button>
+              </div>
+              <div id="reset">
+                <button type="reset">Reset</button>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="feedright">
+          <h3>Support Us For More Works</h3>
+          <div>
+            <label for="slider">Rating Of Work</label>
+            <input type="range" name="slider" id="slider" />
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <ul style="list-style-type: square">
+        <li>Email : worldcup2011@gmail.com</li>
+      </ul>
+      <a href="#start"><img src="circle-up-regular.svg" alt="uppernav" /></a>
+      <ul style="list-style-type: square">
+        <li>Contact : 5683497586</li>
+      </ul>
+    </footer>
+  </body>
+  <script>
+        document.getElementById('form').addEventListener('submit', function(e) {
+      let valid = true;
+
+      document.querySelectorAll('.error').forEach(function(el) {
+        el.textContent = '';
+      });
+
+      const nameRegex = /^[A-Za-z]+$/;
+
+      const fname = document.getElementById('fname').value.trim();
+      if (fname === '') {
+        document.getElementById('fname_err').textContent = 'First name is required.';
+        valid = false;
+      } else if (!nameRegex.test(fname)) {
+        document.getElementById('fname_err').textContent = 'First name must contain only alphabets.';
+        valid = false;
+      }
+
+      const lname = document.getElementById('lname').value.trim();
+      if (lname === '') {
+        document.getElementById('lname_err').textContent = 'Last name is required.';
+        valid = false;
+      } else if (!nameRegex.test(lname)) {
+        document.getElementById('lname_err').textContent = 'Last name must contain only alphabets.';
+        valid = false;
+      }
+
+      const mob = document.getElementById('mob').value.trim();
+      const mobRegex = /^[0-9]{10}$/;
+      if (!mobRegex.test(mob)) {
+        document.getElementById('mob_err').textContent = 'Enter a valid 10-digit mobile number.';
+        valid = false;
+      }
+
+      const email = document.getElementById('emailid').value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        document.getElementById('emailid_err').textContent = 'Enter a valid email address.';
+        valid = false;
+      }
+
+      const genderMale = document.getElementById('male').checked;
+      const genderFemale = document.getElementById('female').checked;
+      if (!genderMale && !genderFemale) {
+        document.getElementById('gender_err').textContent = 'Please select your gender.';
+        valid = false;
+      }
+
+      const sugg = document.getElementById('sugg').value.trim();
+      if (sugg === '') {
+        document.getElementById('sugg_err').textContent = 'Please provide your suggestions.';
+        valid = false;
+      }
+
+      if (!valid) {
+        e.preventDefault();
+      }
+      });
+
+      document.getElementById('form').addEventListener('reset', function(e) {
+      
+
+      document.querySelectorAll('.error').forEach(function(el) {
+        el.textContent = '';
+      });});
+
+  </script>
+</html>

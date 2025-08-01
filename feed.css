@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+*{
+    margin: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+body{
+    font-family: "Montserrat", sans-serif;
+    
+}
+
+header{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    background-color: #24252a;
+    padding: 30px 10%;
+    
+}
+.nav_links a,button{
+    text-decoration: none;
+    color:#edf0f1 ;
+    padding-left: 30px;
+}
+.nav_links a:hover{
+    color: #0088a9;
+}
+.nav_logo{
+    width: 90px;
+    margin-right: auto;
+}
+button{
+    background-color: #0088a9;
+    padding: 9px 20px;
+    margin-left: 30px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family:"Montserrat", sans-serif ;
+    font-size: 13.333px;
+}
+button:hover{
+    background-color: #05657d;
+}
+main h1{
+    text-align: center;
+    padding-top: 30px;
+}
+main{
+    background-color: #24252a;
+    color: white;
+    font-family: "Poppins",sans-serif;
+    
+}
+.feedcon{
+    display: flex;
+    width: 80%;
+    margin: auto;
+    padding: 4em 0px;
+    background-color: #24252a;
+    
+    
+
+}
+.feedleft{
+    flex-basis: 60%;
+    padding:40px 60px;
+    width: 100%;
+    background-color: white;
+    color: black;
+}
+.feedleft h3{
+    margin-bottom: 40px;
+}
+.feedright{
+    flex-basis: 40%;
+    background-color: #0088a9;
+    padding: 40px 20px;
+}
+.feedright div{
+    display: flex;
+    flex-direction: column;
+    font-size: 2rem;
+    justify-content:space-between;
+    margin-top: 50%;
+    
+}
+.feedform{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex-basis: 20%;
+    flex-wrap: wrap;
+
+}
+.feedbtn{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+
+
+.foot{
+    height: 30vh;
+    background-color: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+
+    
+}
+.foot a img{
+    height: 50px;
+    
+}
+.error {
+    color: red;
+    font-size: 0.9em;
+  }
+  
